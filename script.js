@@ -21,6 +21,7 @@ function resetGame() {
   gameInProgress = false;
   message.textContent = "시작 버튼을 눌러주세요.";
   startBtn.textContent = "Start";
+  startBtn.disabled = false; // 버튼 다시 활성화
 }
 
 startBtn.addEventListener("click", () => {
@@ -30,10 +31,17 @@ startBtn.addEventListener("click", () => {
     return;
   }
 
+  // 이미 게임이 진행 중이면 무시
+  if (gameInProgress) {
+    return;
+  }
+
   resetLights();
   message.textContent = "준비...";
   canClick = false;
   gameInProgress = true;
+
+  startBtn.disabled = true; // 게임 중에는 버튼 비활성화
 
   let index = 0;
 
@@ -52,6 +60,7 @@ startBtn.addEventListener("click", () => {
         startTime = Date.now();
         canClick = true;
         message.textContent = "GO! 🏁";
+        startBtn.disabled = false; // GO 뜨면 다시 눌러도 되게 활성화
       }, randomDelay);
     }
   }, 1000); // 1초 간격
@@ -70,5 +79,6 @@ carAccelBtn.addEventListener("click", () => {
     canClick = false;
     gameInProgress = false;
     startBtn.textContent = "Reset"; // 기록이 나오면 Reset 모드로 변경
+    startBtn.disabled = false; // Reset 누를 수 있게 버튼 활성화
   }
 });

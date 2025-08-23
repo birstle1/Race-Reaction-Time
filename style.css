@@ -71,10 +71,13 @@ button:hover {
 #carAccelBtn {
   background: none;
   border: none;
-  font-size: 10rem;
+  font-size: 7rem;
   cursor: pointer;
-  padding: 5px;
+  padding: 0;
+  line-height: 1;
   transition: transform 0.1s ease;
+
+  margin-top: 170px; /* 🔹 화면 끝에서 조금 띄우기 */
 }
 
 #carAccelBtn:hover {
